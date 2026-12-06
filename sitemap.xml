@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Every page a search engine should know, under the addresses the server
+     answers to (no .html, see .htaccess). Not listed: danke and 404, which
+     carry noindex. A new project in WORK (src/content/studio.ts) needs its
+     line here too: project?p= and the title as a slug. -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url>
+    <loc>https://sbwebdesign.ch/</loc>
+    <lastmod>2026-11-06</lastmod>
+    <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://sbwebdesign.ch/work</loc>
+    <lastmod>2026-11-06</lastmod>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://sbwebdesign.ch/about</loc>
+    <lastmod>2026-11-06</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://sbwebdesign.ch/pricing</loc>
+    <lastmod>2026-11-06</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://sbwebdesign.ch/contact</loc>
+    <lastmod>2026-11-06</lastmod>
+    <priority>0.8</priority>
+  </url>
+
+  <!-- Projects -->
+  <url>
+    <loc>https://sbwebdesign.ch/project?p=ac-rent-ag</loc>
+    <lastmod>2026-11-06</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://sbwebdesign.ch/project?p=fbg-am-blauen</loc>
+    <lastmod>2026-11-06</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://sbwebdesign.ch/project?p=schwyzerbau-gmbh</loc>
+    <lastmod>2026-11-06</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://sbwebdesign.ch/project?p=futureteam-gmbh</loc>
+    <lastmod>2026-11-06</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://sbwebdesign.ch/project?p=grollimund-ag</loc>
+    <lastmod>2026-11-06</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://sbwebdesign.ch/project?p=kohler-ag</loc>
+    <lastmod>2026-11-06</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://sbwebdesign.ch/project?p=kita-roessliriti</loc>
+    <lastmod>2026-11-06</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://sbwebdesign.ch/project?p=bluenaut-matching-services</loc>
+    <lastmod>2026-11-06</lastmod>
+    <priority>0.6</priority>
+  </url>
+
+  <!-- Legal -->
+  <url>
+    <loc>https://sbwebdesign.ch/impressum</loc>
+    <lastmod>2026-11-06</lastmod>
+    <priority>0.3</priority>
+  </url>
+  <url>
+    <loc>https://sbwebdesign.ch/datenschutz</loc>
+    <lastmod>2026-11-06</lastmod>
+    <priority>0.3</priority>
+  </url>
+  <url>
+    <loc>https://sbwebdesign.ch/agb</loc>
+    <lastmod>2026-11-06</lastmod>
+    <priority>0.3</priority>
+  </url>
+</urlset>

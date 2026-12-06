@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="de-CH">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Über Seiler &amp; Bruttel Webdesign: Nico Seiler und Julius Bruttel gestalten und programmieren jede Website selbst, persönlich, schnell und ohne Vorlage."
+    />
+    <link rel="canonical" href="https://sbwebdesign.ch/about" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Seiler &amp; Bruttel Webdesign" />
+    <meta property="og:locale" content="de_CH" />
+    <meta property="og:title" content="Über uns – Seiler &amp; Bruttel Webdesign, Region Basel" />
+    <meta property="og:description" content="Über Seiler &amp; Bruttel Webdesign: Nico Seiler und Julius Bruttel gestalten und programmieren jede Website selbst, persönlich, schnell und ohne Vorlage." />
+    <meta property="og:url" content="https://sbwebdesign.ch/about" />
+    <meta property="og:image" content="https://sbwebdesign.ch/og.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="sbwebdesign: Websites, die man nicht vergisst." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Über uns – Seiler &amp; Bruttel Webdesign, Region Basel" />
+    <meta name="twitter:description" content="Über Seiler &amp; Bruttel Webdesign: Nico Seiler und Julius Bruttel gestalten und programmieren jede Website selbst, persönlich, schnell und ohne Vorlage." />
+    <meta name="twitter:image" content="https://sbwebdesign.ch/og.jpg" />
+    <title>Über uns – Seiler &amp; Bruttel Webdesign, Region Basel</title>
+    <link rel="icon" href="/assets/favicon-BCNjsxM0.ico" sizes="32x32" />
+    <link rel="icon" href="/assets/icon-TeK45GSm.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/assets/apple-touch-icon-QqOW6BID.png" />
+    <link rel="preload" href="/assets/bricolage-grotesque-latin-ETsp9OP2.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/assets/jetbrains-mono-latin-Db4Uuiha.woff2" as="font" type="font/woff2" crossorigin />
+    <script type="module" crossorigin src="/assets/about-Cr0IT-bm.js"></script>
+    <link rel="modulepreload" crossorigin href="/assets/site-D8BKQLh-.js">
+    <link rel="stylesheet" crossorigin href="/assets/site-DHezAWGE.css">
+    <link rel="stylesheet" crossorigin href="/assets/about-vXP7Vtsu.css">
+  </head>
+  <body>
+<div class="loader" aria-hidden="true">
+  <div class="loader__mark">
+    <p class="loader__word loader__word--base">sbwebdesign</p>
+    <p class="loader__word loader__word--fill">sbwebdesign</p>
+  </div>
+  <p class="loader__count mono"><span>0</span>%</p>
+</div>
+<script>
+  (function () {
+    // The least time the intro takes, in seconds; a second visit in a tab is quick.
+    var MIN_TIME = 2;
+    var QUICK_TIME = 0.5;
+    var SEEN_KEY = 'sb-built';
+    // A font that never comes must not keep the name hidden.
+    var FONT_WAIT = 2500;
+    // Nor may one stuck image keep the page closed.
+    var LOAD_WAIT = 6000;
+
+    var root = document.querySelector('.loader');
+    var fill = root.querySelector('.loader__word--fill');
+    var count = root.querySelector('.loader__count span');
+    document.documentElement.classList.add('is-loading');
+
+    // Each letter its own span, in both layers. Outer ones arrive last.
+    root.querySelectorAll('.loader__word').forEach(function (word) {
+      var letters = word.textContent.split('');
+      word.innerHTML = letters
+        .map(function (ch, i) {
+          return '<span style="--d:' + Math.abs(i - (letters.length - 1) / 2) + '">' + ch + '</span>';
+        })
+        .join('');
+    });
+
+    var fontsReady = document.fonts
+      ? Promise.race([
+          Promise.all([document.fonts.load('800 100px "Bricolage Grotesque"', 'sbwebdesign'), document.fonts.load('400 14px "JetBrains Mono"', '0%')]),
+          new Promise(function (r) {
+            setTimeout(r, FONT_WAIT);
+          }),
+        ]).catch(function () {})
+      : Promise.resolve();
+
+    var reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    window.sbFilled = fontsReady.then(function () {
+      root.classList.add('is-ready');
+      if (reduced) return;
+
+      var seen = false;
+      try {
+        seen = sessionStorage.getItem(SEEN_KEY) === '1';
+        sessionStorage.setItem(SEEN_KEY, '1');
+      } catch (e) {
+        // Storage blocked: every visit gets the full intro, which is fine.
+      }
+
+      return new Promise(function (done) {
+        var started = performance.now();
+        var loaded = 0.75;
+        var reach = function () {
+          loaded = 1;
+        };
+        if (document.readyState === 'complete') reach();
+        else window.addEventListener('load', reach, { once: true });
+        setTimeout(reach, LOAD_WAIT);
+
+        var skipped = seen;
+        var skip = function () {
+          skipped = true;
+        };
+        window.addEventListener('pointerdown', skip, { once: true });
+        window.addEventListener('keydown', skip, { once: true });
+
+        var progress = 0;
+        var step = function () {
+          var elapsed = (performance.now() - started) / 1000;
+          // Never claims 100 before the page is there, and never stands still
+          // while waiting for it.
+          var known = loaded < 1 ? loaded + (0.95 - loaded) * (1 - Math.exp(-elapsed / 5)) : 1;
+          var target = skipped ? known : Math.min(elapsed / (seen ? QUICK_TIME : MIN_TIME), known);
+          progress = Math.min(target, progress + Math.max((target - progress) * 0.1, 0.004));
+          count.textContent = String(Math.round(progress * 100));
+          // The letters fill only part of their line box, most of them only
+          // its lower half: eased, so the level reaches the tops of the b and
+          // d just as the counter reaches 100, not long before.
+          fill.style.setProperty('--empty', 14 + (1 - Math.pow(progress, 1.6)) * 79 + '%');
+          if (progress < 1) requestAnimationFrame(step);
+          else done();
+        };
+        requestAnimationFrame(step);
+      });
+    });
+  })();
+</script>
+
+    <a class="skip" href="#main">Zum Inhalt</a>
+
+<header class="bar">
+  <a class="bar__logo" href="./" aria-label="sbwebdesign, Startseite">sb<span>webdesign</span></a>
+  <nav class="bar__nav" aria-label="Hauptnavigation">
+    <i class="bar__blob" aria-hidden="true"></i>
+    <a href="./">Startseite</a>
+    <a href="work">Arbeiten</a>
+    <a href="about">Über uns</a>
+    <a href="pricing">Preise</a>
+    <a href="contact">Kontakt</a>
+  </nav>
+  <button class="bar__toggle" type="button" aria-label="Menü öffnen" aria-expanded="false" aria-controls="menu">
+    <span></span><span></span><span></span>
+  </button>
+</header>
+
+<div class="menu" id="menu" inert data-lenis-prevent></div>
+
+    <main id="main">
+      <section class="who" id="top">
+        <canvas class="who__cloud" aria-hidden="true"></canvas>
+        <div class="who__overlay">
+          <p class="eyebrow mono">Wer hinter sbwebdesign steckt</p>
+          <p class="who__name who__name--a"><b>Julius</b><span class="mono">Code &amp; Design</span></p>
+          <p class="who__name who__name--b"><b>Nico</b><span class="mono">Design &amp; Code</span></p>
+          <h1 class="who__title">Über uns.</h1>
+        </div>
+      </section>
+
+      <section class="manifesto">
+        <p class="eyebrow mono">Wer wir sind</p>
+        <p class="manifesto__text"></p>
+      </section>
+
+      <section class="lift">
+        <div class="lift__pin">
+          <svg class="lift__ribbon" viewBox="0 0 1440 900" preserveAspectRatio="none" fill="none" aria-hidden="true">
+            <path d="M330 -120C520 60 690 250 720 420C740 520 640 420 380 405C150 392 0 470 6 640C12 800 170 900 340 1010" />
+          </svg>
+          <h2 class="lift__title"><span><span>Wir machen</span></span><span><span>Ideen sichtbar.</span></span></h2>
+          <div class="lift__card">
+            <img class="lift__img lift__img--duo" alt="" decoding="async" />
+            <img class="lift__img lift__img--colour" alt="Nico und Julius" decoding="async" />
+          </div>
+          <div class="lift__copy">
+            <p>
+              Wir verbinden Design, Code und Bewegung zu Websites, die man nicht nur ansieht, sondern
+              erlebt. Vom ersten Entwurf bis zur letzten Zeile Code: alles von uns zwei.
+            </p>
+          </div>
+        </div>
+      </section>
+
+
+      <section class="story">
+        <svg class="ribbon" viewBox="0 0 1440 900" preserveAspectRatio="none" fill="none" aria-hidden="true"><path d="M-100 150C200 100 420 250 380 420C340 590 120 560 140 700C160 840 380 900 300 1020" /></svg>
+        <p class="eyebrow mono">Unsere Story</p>
+        <div class="story__body">
+          <h2 class="story__title">Wie alles anfing.</h2>
+          <div class="story__text"></div>
+        </div>
+      </section>
+
+      <section class="values" data-script="values">
+        <svg class="ribbon" viewBox="0 0 1440 900" preserveAspectRatio="none" fill="none" aria-hidden="true"><path d="M-100 760C300 900 600 820 760 600C920 380 1180 300 1300 420C1440 560 1300 800 1100 780C900 760 1000 520 1540 380" /></svg>
+        <header class="values__head">
+          <p class="eyebrow mono">Woran wir glauben</p>
+          <h2 class="values__title">Fünf Sätze.<br />Kein Leitbild.</h2>
+          <p class="values__how mono">Karte ziehen und wegwerfen · <button class="values__next" type="button">nächste →</button></p>
+        </header>
+        <div class="deck" aria-live="polite"></div>
+      </section>
+
+      <section class="desk">
+        <div class="desk__pin">
+          <svg class="ribbon" viewBox="0 0 1440 900" preserveAspectRatio="none" fill="none" aria-hidden="true"><path d="M1200 -100C1100 200 1300 400 1000 520C700 640 400 500 200 700C80 820 60 900 -100 1000" /></svg>
+          <header class="desk__head">
+            <p class="eyebrow mono">Hinter den Kulissen</p>
+            <h2 class="desk__title">Jede davon<br />von Hand.</h2>
+          </header>
+          <div class="desk__table"></div>
+        </div>
+      </section>
+
+      <section class="tools" data-script="tools">
+        <svg class="ribbon" viewBox="0 0 1440 900" preserveAspectRatio="none" fill="none" aria-hidden="true"><path d="M-100 300C200 150 400 650 720 500C1040 350 1200 700 1540 600" /></svg>
+        <header class="tools__head">
+          <p class="eyebrow mono">Werkzeugkasten</p>
+          <h2 class="tools__title">Womit wir bauen.</h2>
+        </header>
+        <div class="tools__field"></div>
+      </section>
+
+<section class="outro" id="contact">
+  <svg class="ribbon" viewBox="0 0 1440 900" preserveAspectRatio="none" fill="none" aria-hidden="true" data-stay><path d="M-100 820C300 900 520 760 600 600C680 440 620 300 720 290C880 280 900 470 820 560C740 650 600 560 640 440C700 260 1100 160 1540 60" /></svg>
+  <h2 class="outro__marquee"><span class="outro__track"></span></h2>
+  <a class="outro__button" href="contact"><span>Projekt<br />starten</span><i aria-hidden="true">→</i></a>
+</section>
+    </main>
+
+<footer class="foot">
+  <div class="foot__head">
+    <div>
+      <p class="foot__label mono">Schreib uns</p>
+      <a class="foot__mail" data-bind="mailto" href="mailto:info@sbwebdesign.ch"><span data-bind="email">info@sbwebdesign.ch</span></a>
+    </div>
+    <a class="foot__top mono" href="#top">Nach oben <span aria-hidden="true">↑</span></a>
+  </div>
+  <div class="foot__room">
+    <canvas class="foot__hands" aria-hidden="true"></canvas>
+  </div>
+  <div class="foot__links mono">
+    <nav aria-label="Footer">
+      <p class="foot__label">Seite</p>
+      <div class="foot__list">
+        <a href="./">Startseite</a>
+        <a href="work">Arbeiten</a>
+        <a href="about">Über uns</a>
+        <a href="pricing">Preise</a>
+        <a href="contact">Kontakt</a>
+      </div>
+    </nav>
+    <nav aria-label="Social Media">
+      <p class="foot__label">Social</p>
+      <div class="foot__list"><span data-socials></span></div>
+    </nav>
+    <nav aria-label="Rechtliches">
+      <p class="foot__label">Rechtliches</p>
+      <div class="foot__list">
+        <a href="impressum">Impressum</a>
+        <a href="datenschutz">Datenschutz</a>
+        <a href="agb">AGB</a>
+      </div>
+    </nav>
+    <p class="foot__copy">© <span data-bind="year"></span> sbwebdesign</p>
+  </div>
+  <div class="foot__stage">
+    <canvas class="foot__flow" aria-hidden="true"></canvas>
+    <p class="foot__word" role="img" aria-label="sbwebdesign"></p>
+  </div>
+</footer>
+
+    <div class="ghosts" aria-hidden="true"></div>
+
+  </body>
+</html>

@@ -1,0 +1,319 @@
+<!doctype html>
+<html lang="de-CH">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Seiler &amp; Bruttel Webdesign KlG aus der Region Basel: Websites, die man nicht vergisst. Von Hand gestaltet und programmiert, ohne Baukasten und ohne Vorlage."
+    />
+    <link rel="canonical" href="https://sbwebdesign.ch/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Seiler &amp; Bruttel Webdesign" />
+    <meta property="og:locale" content="de_CH" />
+    <meta property="og:title" content="Seiler &amp; Bruttel Webdesign – Webdesign in der Region Basel" />
+    <meta property="og:description" content="Seiler &amp; Bruttel Webdesign KlG aus der Region Basel: Websites, die man nicht vergisst. Von Hand gestaltet und programmiert, ohne Baukasten und ohne Vorlage." />
+    <meta property="og:url" content="https://sbwebdesign.ch/" />
+    <meta property="og:image" content="https://sbwebdesign.ch/og.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="sbwebdesign: Websites, die man nicht vergisst." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Seiler &amp; Bruttel Webdesign – Webdesign in der Region Basel" />
+    <meta name="twitter:description" content="Seiler &amp; Bruttel Webdesign KlG aus der Region Basel: Websites, die man nicht vergisst. Von Hand gestaltet und programmiert, ohne Baukasten und ohne Vorlage." />
+    <meta name="twitter:image" content="https://sbwebdesign.ch/og.jpg" />
+    <title>Seiler &amp; Bruttel Webdesign – Webdesign in der Region Basel</title>
+    <link rel="icon" href="/assets/favicon-BCNjsxM0.ico" sizes="32x32" />
+    <link rel="icon" href="/assets/icon-TeK45GSm.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/assets/apple-touch-icon-QqOW6BID.png" />
+    <link rel="preload" href="/assets/bricolage-grotesque-latin-ETsp9OP2.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/assets/jetbrains-mono-latin-Db4Uuiha.woff2" as="font" type="font/woff2" crossorigin />
+    <script type="module" crossorigin src="/assets/index-DduNEeLD.js"></script>
+    <link rel="modulepreload" crossorigin href="/assets/site-D8BKQLh-.js">
+    <link rel="stylesheet" crossorigin href="/assets/site-DHezAWGE.css">
+  </head>
+  <body>
+<div class="loader" aria-hidden="true">
+  <div class="loader__mark">
+    <p class="loader__word loader__word--base">sbwebdesign</p>
+    <p class="loader__word loader__word--fill">sbwebdesign</p>
+  </div>
+  <p class="loader__count mono"><span>0</span>%</p>
+</div>
+<script>
+  (function () {
+    // The least time the intro takes, in seconds; a second visit in a tab is quick.
+    var MIN_TIME = 2;
+    var QUICK_TIME = 0.5;
+    var SEEN_KEY = 'sb-built';
+    // A font that never comes must not keep the name hidden.
+    var FONT_WAIT = 2500;
+    // Nor may one stuck image keep the page closed.
+    var LOAD_WAIT = 6000;
+
+    var root = document.querySelector('.loader');
+    var fill = root.querySelector('.loader__word--fill');
+    var count = root.querySelector('.loader__count span');
+    document.documentElement.classList.add('is-loading');
+
+    // Each letter its own span, in both layers. Outer ones arrive last.
+    root.querySelectorAll('.loader__word').forEach(function (word) {
+      var letters = word.textContent.split('');
+      word.innerHTML = letters
+        .map(function (ch, i) {
+          return '<span style="--d:' + Math.abs(i - (letters.length - 1) / 2) + '">' + ch + '</span>';
+        })
+        .join('');
+    });
+
+    var fontsReady = document.fonts
+      ? Promise.race([
+          Promise.all([document.fonts.load('800 100px "Bricolage Grotesque"', 'sbwebdesign'), document.fonts.load('400 14px "JetBrains Mono"', '0%')]),
+          new Promise(function (r) {
+            setTimeout(r, FONT_WAIT);
+          }),
+        ]).catch(function () {})
+      : Promise.resolve();
+
+    var reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    window.sbFilled = fontsReady.then(function () {
+      root.classList.add('is-ready');
+      if (reduced) return;
+
+      var seen = false;
+      try {
+        seen = sessionStorage.getItem(SEEN_KEY) === '1';
+        sessionStorage.setItem(SEEN_KEY, '1');
+      } catch (e) {
+        // Storage blocked: every visit gets the full intro, which is fine.
+      }
+
+      return new Promise(function (done) {
+        var started = performance.now();
+        var loaded = 0.75;
+        var reach = function () {
+          loaded = 1;
+        };
+        if (document.readyState === 'complete') reach();
+        else window.addEventListener('load', reach, { once: true });
+        setTimeout(reach, LOAD_WAIT);
+
+        var skipped = seen;
+        var skip = function () {
+          skipped = true;
+        };
+        window.addEventListener('pointerdown', skip, { once: true });
+        window.addEventListener('keydown', skip, { once: true });
+
+        var progress = 0;
+        var step = function () {
+          var elapsed = (performance.now() - started) / 1000;
+          // Never claims 100 before the page is there, and never stands still
+          // while waiting for it.
+          var known = loaded < 1 ? loaded + (0.95 - loaded) * (1 - Math.exp(-elapsed / 5)) : 1;
+          var target = skipped ? known : Math.min(elapsed / (seen ? QUICK_TIME : MIN_TIME), known);
+          progress = Math.min(target, progress + Math.max((target - progress) * 0.1, 0.004));
+          count.textContent = String(Math.round(progress * 100));
+          // The letters fill only part of their line box, most of them only
+          // its lower half: eased, so the level reaches the tops of the b and
+          // d just as the counter reaches 100, not long before.
+          fill.style.setProperty('--empty', 14 + (1 - Math.pow(progress, 1.6)) * 79 + '%');
+          if (progress < 1) requestAnimationFrame(step);
+          else done();
+        };
+        requestAnimationFrame(step);
+      });
+    });
+  })();
+</script>
+
+
+    <template id="hallo">
+      Hallo du, der den Quelltext liest. Genau solche Leute suchen wir als Kunden.
+      Schreib uns, und sag "view-source" im Betreff.
+    </template>
+
+    <a class="skip" href="#main">Zum Inhalt</a>
+
+<header class="bar">
+  <a class="bar__logo" href="./" aria-label="sbwebdesign, Startseite">sb<span>webdesign</span></a>
+  <nav class="bar__nav" aria-label="Hauptnavigation">
+    <i class="bar__blob" aria-hidden="true"></i>
+    <a href="./">Startseite</a>
+    <a href="work">Arbeiten</a>
+    <a href="about">Über uns</a>
+    <a href="pricing">Preise</a>
+    <a href="contact">Kontakt</a>
+  </nav>
+  <button class="bar__toggle" type="button" aria-label="Menü öffnen" aria-expanded="false" aria-controls="menu">
+    <span></span><span></span><span></span>
+  </button>
+</header>
+
+<div class="menu" id="menu" inert data-lenis-prevent></div>
+
+    <main id="main">
+      <section class="hero" data-ghosts-stay id="top">
+        <canvas class="hero__ink" aria-hidden="true"></canvas>
+        <div class="build" aria-hidden="true">
+          <div class="build__frame"><span class="build__name mono"><svg viewBox="0 0 12 12"><path d="M3.5 1v10M8.5 1v10M1 3.5h10M1 8.5h10" /></svg>Hero · <em>Desktop</em></span></div>
+          <div class="build__box"><i data-handle="nw"></i><i data-handle="ne"></i><i data-handle="sw"></i><i data-handle="se"></i><span class="build__size mono"></span></div>
+          <div class="build__palette"><b style="--c: #121212"></b><b style="--c: #ff5b2e"></b><b style="--c: #3a1fff"></b></div>
+          <div class="build__guide"><span class="mono"></span></div>
+        </div>
+        <div class="hero__inner">
+          <p class="hero__kicker mono"><span>Studio für Webdesign &amp; Entwicklung</span><span data-bind="place"></span></p>
+          <h1 class="hero__word" aria-label="sbwebdesign"></h1>
+          <div class="hero__meta">
+            <p class="hero__claim">Websites, die man
+              <span class="hero__mark">nicht vergisst.<svg viewBox="0 0 300 24" preserveAspectRatio="none" aria-hidden="true"><path d="M4 12C70 6 120 19 180 19S265 8 296 12" /></svg></span>
+            </p>
+            <p class="mono hero__scroll">Scroll <span aria-hidden="true">↓</span></p>
+          </div>
+        </div>
+      </section>
+
+      <section class="decide" data-ghosts-stay id="decide">
+        <div class="decide__pin">
+          <header class="decide__head">
+            <p class="eyebrow mono">Wie wir denken</p>
+            <p class="decide__step mono" aria-hidden="true">
+              Entscheidung <b class="decide__num">00</b>/05 <span class="decide__label">Rohfassung</span>
+            </p>
+          </header>
+          <div class="decide__canvas">
+            <div class="decide__board">
+              <p class="decide__board-name mono" aria-hidden="true"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3.5 1v10M8.5 1v10M1 3.5h10M1 8.5h10" /></svg><span>Manifest</span><span class="decide__board-size">Desktop · 1440</span></p>
+              <div class="decide__frame" aria-hidden="true">
+                <i></i><i></i><i></i><i></i>
+                <span class="decide__dims mono"></span>
+              </div>
+              <h2 class="decide__text">
+                Eine Website ist tausend kleine Entscheidungen. Wir treffen jede davon
+                <span class="decide__key"><svg viewBox="0 0 300 24" preserveAspectRatio="none" aria-hidden="true"><path d="M4 16 C 60 6, 120 22, 180 12 S 270 8, 296 14" /></svg>von Hand</span>.
+              </h2>
+            </div>
+            <aside class="decide__panel mono" aria-hidden="true">
+              <p class="decide__layer"><b>T</b> Manifest</p>
+              <p class="decide__group">Typografie</p>
+              <div class="decide__field"><span>Schrift</span><b>Bricolage</b></div>
+              <div class="decide__field" data-field="size"><span>Grösse</span><b>16</b></div>
+              <div class="decide__field" data-field="weight"><span>Gewicht</span><b>400</b></div>
+              <div class="decide__field" data-field="spacing"><span>Laufweite</span><b>0%</b></div>
+              <div class="decide__field" data-field="spacing-2"><span>Zeilen</span><b>150%</b></div>
+              <p class="decide__group">Farbe</p>
+              <div class="decide__field" data-field="colour"><span><i class="decide__swatch"></i>Akzent</span><b>#121212</b></div>
+              <p class="decide__group">Details</p>
+              <div class="decide__field" data-field="detail"><span>Unterstreichung</span><b>Aus</b></div>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <section class="team" id="team">
+        <div class="team__pin">
+          <p class="team__word team__word--a" aria-hidden="true">Design</p>
+          <p class="team__x" aria-hidden="true">×</p>
+          <p class="team__word team__word--b" aria-hidden="true">Code</p>
+        </div>
+        <div class="team__body" data-ribbon-scope>
+          <svg class="ribbon" viewBox="0 0 1440 900" preserveAspectRatio="none" fill="none" aria-hidden="true"><path d="M1540 180C1200 120 1000 380 760 520C520 660 260 560 -100 760" /></svg>
+          <h2 class="team__heading">Zwei Köpfe.<br />Eine Handschrift.</h2>
+          <p class="team__lede">
+            Einer denkt in Pixeln, einer in Funktionen, und meistens tauschen wir. Bei uns
+            redest du direkt mit den Leuten, die deine Seite bauen. Keine Agentur dazwischen.
+          </p>
+          <ul class="team__members"></ul>
+        </div>
+      </section>
+
+      <section class="work" id="work" data-script="work">
+        <div class="work__mark" aria-hidden="true">
+          <svg viewBox="0 0 1000 400" fill="none">
+            <g class="work__ink" stroke="currentColor" stroke-width="34" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M70 290C120 285 190 210 205 140C215 90 200 55 180 62C158 70 160 130 170 200C178 255 185 290 200 295C225 302 250 260 262 220C268 205 272 196 276 196C280 230 282 270 292 292C305 305 330 270 345 225C350 210 360 260 392 294C405 270 425 225 440 200C448 188 455 205 445 215C470 230 500 240 520 230C560 215 575 190 555 185C525 180 505 230 515 265C525 300 570 300 600 275" />
+              <path d="M276 128L278 132" />
+              <path d="M672 80C670 140 664 190 660 232" />
+              <path d="M656 292L657 294" />
+            </g>
+          </svg>
+        </div>
+        <header class="work__head">
+          <p class="eyebrow mono">Was wir gebaut haben</p>
+          <h2 class="work__heading">Referenzen.</h2>
+        </header>
+        <ol class="work__list"></ol>
+        <a class="work__all mono" href="work">Alle Projekte ansehen →</a>
+        <svg class="ribbon work__ribbon" viewBox="0 0 1440 190" preserveAspectRatio="none" fill="none" aria-hidden="true"><path d="M-100 132C250 112 520 162 820 142C1100 122 1250 62 1540 40" /></svg>
+        <div class="work__preview" aria-hidden="true"><img alt="" decoding="async" /></div>
+      </section>
+
+      <section class="process" id="process">
+        <header class="process__head">
+          <p class="eyebrow mono">Von der Idee zum Launch</p>
+          <h2 class="process__heading">Der Weg.</h2>
+        </header>
+        <div class="process__map">
+          <svg class="process__line" aria-hidden="true">
+            <path class="process__route" />
+            <path class="process__trail" />
+            <g class="process__rider"><circle r="22" /><circle r="9" /></g>
+          </svg>
+          <ol class="process__steps"></ol>
+        </div>
+      </section>
+
+<section class="outro" id="contact">
+  <svg class="ribbon" viewBox="0 0 1440 900" preserveAspectRatio="none" fill="none" aria-hidden="true" data-stay><path d="M-100 820C300 900 520 760 600 600C680 440 620 300 720 290C880 280 900 470 820 560C740 650 600 560 640 440C700 260 1100 160 1540 60" /></svg>
+  <h2 class="outro__marquee"><span class="outro__track"></span></h2>
+  <a class="outro__button" href="contact"><span>Projekt<br />starten</span><i aria-hidden="true">→</i></a>
+</section>
+    </main>
+
+<footer class="foot">
+  <div class="foot__head">
+    <div>
+      <p class="foot__label mono">Schreib uns</p>
+      <a class="foot__mail" data-bind="mailto" href="mailto:info@sbwebdesign.ch"><span data-bind="email">info@sbwebdesign.ch</span></a>
+    </div>
+    <a class="foot__top mono" href="#top">Nach oben <span aria-hidden="true">↑</span></a>
+  </div>
+  <div class="foot__room">
+    <canvas class="foot__hands" aria-hidden="true"></canvas>
+  </div>
+  <div class="foot__links mono">
+    <nav aria-label="Footer">
+      <p class="foot__label">Seite</p>
+      <div class="foot__list">
+        <a href="./">Startseite</a>
+        <a href="work">Arbeiten</a>
+        <a href="about">Über uns</a>
+        <a href="pricing">Preise</a>
+        <a href="contact">Kontakt</a>
+      </div>
+    </nav>
+    <nav aria-label="Social Media">
+      <p class="foot__label">Social</p>
+      <div class="foot__list"><span data-socials></span></div>
+    </nav>
+    <nav aria-label="Rechtliches">
+      <p class="foot__label">Rechtliches</p>
+      <div class="foot__list">
+        <a href="impressum">Impressum</a>
+        <a href="datenschutz">Datenschutz</a>
+        <a href="agb">AGB</a>
+      </div>
+    </nav>
+    <p class="foot__copy">© <span data-bind="year"></span> sbwebdesign</p>
+  </div>
+  <div class="foot__stage">
+    <canvas class="foot__flow" aria-hidden="true"></canvas>
+    <p class="foot__word" role="img" aria-label="sbwebdesign"></p>
+  </div>
+</footer>
+
+    <div class="ghosts" aria-hidden="true"></div>
+
+  </body>
+</html>

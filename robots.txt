@@ -1,0 +1,11 @@
+# Alle Crawler dürfen alles lesen, auch /llms.txt: Suchmaschinen, KI-Assistenten,
+# die für eine Antwort nachschlagen (z. B. OAI-SearchBot, ChatGPT-User,
+# Claude-User, Claude-SearchBot, PerplexityBot), und KI-Crawler, die Trainings-
+# daten sammeln (z. B. GPTBot, ClaudeBot, Google-Extended, Applebot-Extended).
+# Gewollt: sbwebdesign soll in ChatGPT, Claude, Gemini & Co. vorgeschlagen werden.
+# Danke- und 404-Seite bleiben bewusst erlaubt: sie tragen "noindex",
+# und das sieht nur, wer sie lesen darf.
+User-agent: *
+Allow: /
+
+Sitemap: https://sbwebdesign.ch/sitemap.xml
